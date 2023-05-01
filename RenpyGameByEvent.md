@@ -1,0 +1,1 @@
+## [Minigame performs an action only after an event](https://github.com/DRincs-Productions/Renpygame/wiki/RenpyGameByEvent)
