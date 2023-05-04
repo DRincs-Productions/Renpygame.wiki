@@ -1,1 +1,1 @@
-## Minigame with timer triggered loop and events
+## Renpy Game By Timer

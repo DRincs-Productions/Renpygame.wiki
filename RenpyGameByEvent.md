@@ -1,1 +1,1 @@
-## Minigame performs an action only after an event
+## Renpy Game By Event
