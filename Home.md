@@ -2,5 +2,5 @@
 
 The current development possibilities are as follows:
 
-* [Renpy Game By Timer](RenpyGameByTimer): Minigame with timer triggered loop and events
-* [Renpy Game By Event](RenpyGameByEvent): Minigame performs an action only after an event
+* [Mini-game with a render loop](Minigame-with-a-render-loop)
+* [Keys and click mini-game](Keys-and-click-minigame)
