@@ -204,3 +204,7 @@ def game_event(ev: EventType, x: int, y: int, st: float):
 ## Restart a game
 
 (in development)
+
+## Pause a game
+
+([in development](https://github.com/DRincs-Productions/Renpygame/issues/7))
