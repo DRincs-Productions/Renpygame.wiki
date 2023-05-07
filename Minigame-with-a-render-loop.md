@@ -199,7 +199,7 @@ def game_event(ev: EventType, x: int, y: int, st: float):
 
 ## Game end and hide a game
 
-(in development)
+([in development](https://github.com/DRincs-Productions/Renpygame/issues/8))
 
 ## Restart a game
 
