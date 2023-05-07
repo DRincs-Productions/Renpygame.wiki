@@ -1,1 +1,198 @@
-## Renpy Game By Timer
+# Minigame with a render loop
+
+To create a minigame with a rendering loop, you need to create a class that inherits from `pygame.RenpyGameByTimer` and implement the methods (lambda) `first_step`, `update_process` and etc.
+
+```py
+minigame = pygame.RenpyGameByTimer(
+    first_step=my_game_first_step,
+    update_process=my_game_logic,
+    event_lambda=game_event,
+    delay=0.04,
+)
+```
+
+## first_step() and update_process()
+
+`first_step()` and `update_process()` is a function lambda that return a `child_render`, it is a current frame of the game.
+
+`first_step()` is a function lambda that return a `child_render`, it is a first frame of the game.
+
+If you show a game and not start a render loop, you can use a first_step for show a menu. (more info in [start a game between a sterted menu](#start-a-game-between-a-sterted-menu))
+
+example:
+
+```py
+def my_game_first_step(width: int, height: int, st: float, at: float) -> pygame.Surface:
+    bestdepth = pygame.display.mode_ok((0, 0), winstyle, 32)
+    screen = pygame.display.set_mode((0, 0), winstyle, bestdepth)
+
+    # set up the vales
+    # ...
+
+    # decorate the game window
+    pygame.display.set_icon(pygame.image.load("icon.webp").pygame_image)
+    pygame.display.set_caption("My Game")
+
+
+    # create the background
+    bgdtile = pygame.image.load("background.gif")
+    bgdtile = bgdtile.convert(st, at)
+    sh.background = pygame.Surface(SCREENRECT.size)
+    for x in range(0, SCREENRECT.width, bgdtile.get_width()):
+        sh.background.blit(bgdtile, (x, 0))
+    screen.blit(sh.background, (0, 0))
+    pygame.display.flip()
+
+    # play music
+    # ...
+
+    return screen
+```
+
+`update_process()` is a function that edit a `child_render`.
+
+Return a delay or None, if is None, the game will end.
+Not return a `child_render` for set a `child_render`, because it is a Object, so it is not a copy, but a reference.
+
+For pass a game end, return None.
+
+example:
+
+```py
+def my_game_logic(
+    cur_screen: pygame.Surface,
+    st: float,
+    at: float,
+    next_frame_time: float,
+    current_frame_number: int,
+) -> Optional[float]:
+    if sh.player.alive():
+        # clear/erase the last drawn sprites
+        sh.all.clear(cur_screen, sh.background)
+
+        # update all the sprites
+        sh.all.update()
+        
+        # ...
+
+        return next_frame_time
+    else:
+        # game end
+        return None
+```
+
+## Event handling
+
+For handle a event, you need to create a function lambda pass it to `event_lambda`.
+
+example:
+
+```py
+def my_game_logic(
+    cur_screen: pygame.Surface,
+    st: float,
+    at: float,
+    next_frame_time: float,
+    current_frame_number: int,
+) -> Optional[float]:
+    # ...
+
+    # handle player input
+    direction = sh.player_move
+    sh.player.move(direction)
+
+    # ...
+
+def game_event(ev: EventType, x: int, y: int, st: float):
+    if ev.type == pygame.KEYDOWN and ev.key == pygame.K_LEFT:
+        sh.player_move = -1
+    elif ev.type == pygame.KEYUP and ev.key == pygame.K_LEFT:
+        if sh.player_move == -1:
+            sh.player_move = 0
+    elif ev.type == pygame.KEYDOWN and ev.key == pygame.K_RIGHT:
+        sh.player_move = 1
+    elif ev.type == pygame.KEYUP and ev.key == pygame.K_RIGHT:
+        if sh.player_move == 1:
+            sh.player_move = 0
+    return
+```
+
+## Delay
+
+Delay is a time between frames, if is None, the game will end.
+
+## Start a game
+
+To start a game, you need to call `show(show_and_start = True)` method of `pygame.RenpyGameByTimer` object.
+
+Or you can use a `show(show_and_start = False)` and call `start()` method of `pygame.RenpyGameByTimer` object, but you must call `start()` in the `event()`.
+
+## Shared data between a lambda function
+
+You can use a global variable, but it is not a good idea, because it is a global variable, so you can use a class for shared data.
+
+example:
+
+```py
+class SharedData:
+    def __init__(self):
+        self.all = None
+        self.player = None
+        self.score = 0
+
+sh = SharedData()
+
+def main():
+    # # Initialize a shared data
+    global sh
+
+    if not sh:
+        sh = SharedData()
+
+    # Initialize a game ...
+    # Start a game ...
+
+    # clean up the shared data
+    sh = None
+
+    return sh.score
+```
+
+## Start a game between a sterted menu
+
+If you want to start a game between a sterted menu, you need to use a `first_step()` for show a menu and `show(show_and_start = False)`.
+
+And in the `event()` you need to call `start()` method of `pygame.RenpyGameByTimer` object.
+
+example:
+
+```py
+def main():
+    minigame = pygame.RenpyGameByTimer(
+        first_step=my_game_first_step,
+        update_process=my_game_logic,
+        event_lambda=game_event,
+        delay=0.04,
+    )
+
+    show(show_and_start = False)
+
+def my_game_first_step(width: int, height: int, st: float, at: float) -> pygame.Surface:
+    # ...
+
+    # show a menu
+    # ...
+
+    return screen
+
+def game_event(ev: EventType, x: int, y: int, st: float):
+    # ...
+
+    if click_on_start_game_button:
+        minigame.start()
+    return
+```
+
+## Game end and hide a game
+
+(in development)

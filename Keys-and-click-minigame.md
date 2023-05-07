@@ -1,4 +1,5 @@
 ## Keys and click minigame
+
 This type of development has major performance advantages as it only performs redraw() when needed
 
 ### RenpyGameByEvent
