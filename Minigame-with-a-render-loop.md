@@ -125,6 +125,12 @@ To start a game, you need to call `show(show_and_start = True)` method of `pygam
 
 Or you can use a `show(show_and_start = False)` and call `start()` method of `pygame.RenpyGameByTimer` object, but you must call `start()` in the `event()`.
 
+`def show(self, show_and_start: bool = True)`: Show a game, if show_and_start is True, start a render loop.
+If show_and_start is False, you must call start() method.
+Show a game and not start a render loop, is useful for show a game in a menu, and start a render loop into a event().
+
+`def start(self)`: Start a render loop. Attention, this method work only if a game is not started. If you want to show a game, use show() method.
+
 ## Shared data between a lambda function
 
 You can use a global variable, but it is not a good idea, because it is a global variable, so you can use a class for shared data.
@@ -192,5 +198,9 @@ def game_event(ev: EventType, x: int, y: int, st: float):
 ```
 
 ## Game end and hide a game
+
+(in development)
+
+## Restart a game
 
 (in development)
