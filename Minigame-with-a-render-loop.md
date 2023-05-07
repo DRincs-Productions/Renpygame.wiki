@@ -197,9 +197,13 @@ def game_event(ev: EventType, x: int, y: int, st: float):
     return
 ```
 
-## Game end and hide a game
+## Game end
 
-([in development](https://github.com/DRincs-Productions/Renpygame/issues/8))
+In renpy CDD, for end a game, you need to return a value from `event()`.
+
+In renpygame, for end a game, you need set a delay to None, or for force a game end, you can use a `quit()`. Also return a value from `event()`, but is not recommended.
+
+For a game end menu you can use a `end_game_frame()` and use a `quit()` for force a game end. Attention, if you use a `quit()`, the game not call a `end_game_frame()`.
 
 ## Restart a game
 
