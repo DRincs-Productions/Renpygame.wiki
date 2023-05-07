@@ -1,5 +1,3 @@
-# Minigame with a render loop
-
 To create a minigame with a rendering loop, you need to create a class that inherits from `pygame.RenpyGameByTimer` and implement the methods (lambda) `first_step`, `update_process` and etc.
 
 ```py
