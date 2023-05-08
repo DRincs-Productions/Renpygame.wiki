@@ -157,6 +157,7 @@ def main():
     # Start a game ...
 
     # clean up the shared data
+    score = sh.score
     sh = None
 
     return sh.score
