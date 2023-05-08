@@ -160,7 +160,7 @@ def main():
     score = sh.score
     sh = None
 
-    return sh.score
+    return score
 ```
 
 ## Start a game between a sterted menu
