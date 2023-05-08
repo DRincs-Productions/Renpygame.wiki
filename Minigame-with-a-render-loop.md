@@ -179,7 +179,7 @@ def main():
         delay=0.04,
     )
 
-    show(show_and_start = False)
+    minigame.show(show_and_start = False)
 
 def my_game_first_step(width: int, height: int, st: float, at: float) -> pygame.Surface:
     # ...
