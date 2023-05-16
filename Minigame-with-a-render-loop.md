@@ -17,6 +17,9 @@ minigame = pygame.RenpyGameByTimer(
 ```
 
 ### is_full_redraw_lamda
+IMPORTANT: the full redraw causes with `pygame.draw` functions.
+
+
 Also if `is_full_redraw_lamda` return False performs a update of render, and if it returns True performs a full redraw. (the update of render is more performant)
 
 by default `is_full_redraw_lamda` is:
