@@ -53,7 +53,7 @@ minigame = pygame.RenpyGameByLoop(
 
 `pygame.RenpyGameByTimer` Cons:
 - could lose a frame
-- if use a small delay, in the firsts renders -> the game 'flickers'
+- if use a small delay -> in the firsts renders, the game 'flickers'
 
 `pygame.RenpyGameByLoop` Pro:
 - don't lose a frame
