@@ -12,14 +12,14 @@ minigame = pygame.RenpyGameByTimer(
     update_process=my_game_logic,
     event_lambda=game_event,
     delay=0.04,
-    # is_full_redraw=is_full_redraw
+    # is_full_redraw_lamda=is_full_redraw_lamda
 )
 ```
 
-### is_full_redraw
-Also if `is_full_redraw` return False performs a update of render, and if it returns True performs a full redraw. (the update of render is more performant)
+### is_full_redraw_lamda
+Also if `is_full_redraw_lamda` return False performs a update of render, and if it returns True performs a full redraw. (the update of render is more performant)
 
-by default `is_full_redraw` is:
+by default `is_full_redraw_lamda` is:
 ```py
 def _is_full_redraw(self, current_frame_number: int) -> bool:
     if self.is_full_redraw_lamda:
