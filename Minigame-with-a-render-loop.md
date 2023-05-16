@@ -16,6 +16,7 @@ minigame = pygame.RenpyGameByTimer(
 )
 ```
 
+### is_full_redraw
 Also if `is_full_redraw` return False performs a update of render, and if it returns True performs a full redraw. (the update of render is more performant)
 
 by default `is_full_redraw` is:
