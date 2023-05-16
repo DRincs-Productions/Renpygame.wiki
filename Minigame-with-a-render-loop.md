@@ -1,4 +1,10 @@
-To create a minigame with a rendering loop, you need to create a class that inherits from `pygame.RenpyGameByTimer` and implement the methods (lambda) `first_step`, `update_process` and etc.
+To create a minigame with a rendering loop, you need to create a class that inherits from `pygame.RenpyGameByTimer` or `pygame.RenpyGameByLoop` and implement the methods (lambda) `first_step`, `update_process` and etc.
+
+`pygame.RenpyGameByTimer` and `pygame.RenpyGameByLoop` are similar, but `pygame.RenpyGameByTimer` use a timer for update a game, and `pygame.RenpyGameByLoop` use a `renpy.redraw` (renpy.redraw is affected, in part, by the time the functions take (so it can be considered as if it were a loop)) for update a game.
+
+## pygame.RenpyGameByTimer
+
+`pygame.RenpyGameByTimer` update the render based on a event timer. 
 
 ```py
 minigame = pygame.RenpyGameByTimer(
@@ -6,8 +12,55 @@ minigame = pygame.RenpyGameByTimer(
     update_process=my_game_logic,
     event_lambda=game_event,
     delay=0.04,
+    # is_full_redraw=is_full_redraw
 )
 ```
+
+Also if `is_full_redraw` return False performs a update of render, and if it returns True performs a full redraw. (the update of render is more performant)
+
+by default `is_full_redraw` is:
+```py
+def _is_full_redraw(self, current_frame_number: int) -> bool:
+    if self.is_full_redraw_lamda:
+        return self.is_full_redraw_lamda(current_frame_number)
+    return current_frame_number % 2 == 0
+```
+
+if you want to change it, you can pass a function lambda to `is_full_redraw_lamda` parameter.
+
+## pygame.RenpyGameByLoop
+
+`pygame.RenpyGameByLoop` update the render based on a `renpy.redraw` (renpy.redraw is affected, in part, by the time the functions take (so it can be considered as if it were a loop)).
+
+(if you pass `is_full_redraw_lamda` to `pygame.RenpyGameByLoop`, it will be ignored)
+
+```py
+minigame = pygame.RenpyGameByLoop(
+    first_step=my_game_first_step,
+    update_process=my_game_logic,
+    event_lambda=game_event,
+    delay=0.04,
+)
+```
+
+## pygame.RenpyGameByTimer vs pygame.RenpyGameByLoop
+
+`pygame.RenpyGameByTimer` Pro:
+- more performant
+- respect the delay
+- you can use the draw function of pygame
+
+`pygame.RenpyGameByTimer` Cons:
+- could lose a frame
+
+`pygame.RenpyGameByLoop` Pro:
+- don't lose a frame
+
+`pygame.RenpyGameByLoop` Cons:
+- less performant
+- could don't respect the delay
+- you can't use the draw function of pygame
+
 
 ## first_step() and update_process()
 
