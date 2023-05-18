@@ -1,3 +1,6 @@
+([Bug: blinking in RenpyGameByTimerForDraw in development](https://github.com/DRincs-Productions/Renpygame/issues/19))
+
+
 `pygame.RenpyGameByTimerForDraw` is a simplified implementation of `pygame.RenpyGameByTimer` that allows you to use the pygame.draw functions without having major flashing.
 
 ```py
