@@ -1,13 +1,13 @@
 IMPORTANT: Currently the only way to take advantage of pygame.draw functions without having major flashing is: [`pygame.RenpyGameByTimerForDraw`](Minigame-with-a-canvas-loop)
 
 
-To create a minigame with a rendering loop, you need to create a class that inherits from `pygame.RenpyGameByTimer` or `pygame.RenpyGameByLoop` and implement the methods (lambda) `first_step`, `update_process` and etc.
+To create a minigame with a rendering loop, you need to create a class that inherits from `pygame.RenpyGameByTimer` or `pygame.RenpyGameByLoop` and implement the methods (lambda) [`first_step`, `update_process`](#first_step-and-update_process) and etc.
 
 `pygame.RenpyGameByTimer` and `pygame.RenpyGameByLoop` are similar, but `pygame.RenpyGameByTimer` use a timer for update a game, and `pygame.RenpyGameByLoop` use a `renpy.redraw` (renpy.redraw is affected, in part, by the time the functions take (so it can be considered as if it were a loop)) for update a game.
 
 ## pygame.RenpyGameByTimer
 
-`pygame.RenpyGameByTimer` update the render based on a event timer. 
+`pygame.RenpyGameByTimer` update the render based on a event timer. And has an extra parameter called [`is_full_redraw_lamda`](#is_full_redraw_lamda)
 
 ```py
 minigame = pygame.RenpyGameByTimer(
