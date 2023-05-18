@@ -5,7 +5,7 @@ To create a minigame with a rendering loop, you need to create a class that inhe
 
 `pygame.RenpyGameByTimer` and `pygame.RenpyGameByLoop` are similar, but `pygame.RenpyGameByTimer` use a timer for update a game, and `pygame.RenpyGameByLoop` use a `renpy.redraw` (renpy.redraw is affected, in part, by the time the functions take (so it can be considered as if it were a loop)) for update a game.
 
-# pygame.RenpyGameByTimer
+## pygame.RenpyGameByTimer
 
 `pygame.RenpyGameByTimer` update the render based on a event timer. 
 
@@ -35,7 +35,7 @@ def _is_full_redraw(self, current_frame_number: int) -> bool:
 
 if you want to change it, you can pass a function lambda to `is_full_redraw_lamda` parameter.
 
-# pygame.RenpyGameByLoop
+## pygame.RenpyGameByLoop
 
 `pygame.RenpyGameByLoop` update the render based on a `renpy.redraw` (renpy.redraw is affected, in part, by the time the functions take (so it can be considered as if it were a loop)).
 
