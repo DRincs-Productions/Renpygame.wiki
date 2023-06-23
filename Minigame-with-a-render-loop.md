@@ -95,7 +95,7 @@ def my_game_first_step(width: int, height: int, st: float, at: float) -> pygame.
 
 
     # create the background
-    bgdtile = pygame.image.load("background.gif")
+    bgdtile = pygame.image.load("background.webp")
     bgdtile = bgdtile.convert(st, at)
     sh.background = pygame.Surface(SCREENRECT.size)
     for x in range(0, SCREENRECT.width, bgdtile.get_width()):
