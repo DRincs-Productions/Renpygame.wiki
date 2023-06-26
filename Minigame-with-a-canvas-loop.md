@@ -1,4 +1,4 @@
-***BUG***: [: blinking in RenpyGameByTimerForDraw in development](https://github.com/DRincs-Productions/Renpygame/issues/19)
+***BUG***: [blinking in RenpyGameByTimerForDraw in development](https://github.com/DRincs-Productions/Renpygame/issues/19)
 
 ---
 
