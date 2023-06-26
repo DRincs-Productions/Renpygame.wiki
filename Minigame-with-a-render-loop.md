@@ -1,5 +1,8 @@
-IMPORTANT: Currently the only way to take advantage of pygame.draw functions without having major flashing is: [`pygame.RenpyGameByTimerForDraw`](Minigame-with-a-canvas-loop)
+***IMPORTANT***: Currently the only way to take advantage of pygame.draw functions without having major flashing is: [`pygame.RenpyGameByTimerForDraw`](Minigame-with-a-canvas-loop)
 
+***INFO***: it is recommended to use webp images ([more info](https://www.renpy.org/doc/html/displaying_images.html#images-directory))
+
+---
 
 To create a minigame with a rendering loop, you need to create a class that inherits from `pygame.RenpyGameByTimer` or `pygame.RenpyGameByLoop` and implement the methods (lambda) [`first_step`, `update_process`](#first_step-and-update_process) and etc.
 
