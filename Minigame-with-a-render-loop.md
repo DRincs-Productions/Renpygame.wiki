@@ -1,6 +1,6 @@
 ***IMPORTANT***: Currently the only way to take advantage of pygame.draw functions without having major flashing is: [`pygame.RenpyGameByTimerForDraw`](Minigame-with-a-canvas-loop)
 
-***INFO***: it is recommended to use webp images ([more info](https://www.renpy.org/doc/html/displaying_images.html#images-directory))
+***INFO***: it is recommended to use webp images ([more info](https://www.renpy.org/doc/html/displayables.html#images))
 
 ---
 
